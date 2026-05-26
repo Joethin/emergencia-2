@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Botón de Samuel</title>
+<meta name="theme-color" content="#FFF4E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Botón">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icono.png">
+<link rel="icon" type="image/png" href="/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #FFF4E8;
+    --surface:     #FFFFFF;
+    --sos:         #D7263D;
+    --sos-mid:     #E8374F;
+    --sos-light:   #F5586A;
+    --sos-dark:    #A81B2E;
+    --sos-glow:    rgba(215,38,61,0.38);
+    --sos-ring:    rgba(215,38,61,0.16);
+    --green:       #20A86A;
+    --green-dark:  #167A4C;
+    --violet:      #7251BF;
+    --violet-dark: #5A3EA0;
+    --orange:      #D96B1A;
+    --orange-dark: #B0540F;
+    --teal:        #1B8AAD;
+    --teal-dark:   #136B8A;
+    --text:        #1C110A;
+    --text-mid:    #4A3020;
+    --text-light:  #9B7A60;
+    --border:      rgba(30,15,5,0.09);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  html { height: 100%; overflow-x: hidden; }
+
+  body {
+    font-family: 'Lexend', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% -5%, rgba(255,200,120,0.28) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 35% at 100% 95%, rgba(215,38,61,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 26px 18px;
+    text-align: center;
+  }
+
+  .time-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.85);
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 6px 15px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 18px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    letter-spacing: 0.01em;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: livePulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.35; transform: scale(0.7); }
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+  }
+
+  .header .sub {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  /* ─── FEELINGS ─── */
+  .feelings-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 26px 22px;
+  }
+
+  .sec-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .feelings-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .feeling-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 11px 10px 9px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    font-family: 'Lexend', sans-serif;
+    min-width: 60px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .feeling-btn svg { width: 30px; height: 30px; }
+
+  .feeling-btn .flabel {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1;
+  }
+
+  .feeling-btn:active { transform: scale(0.88); }
+
+  .feeling-btn.selected {
+    border-color: var(--sos);
+    background: #FEF2F3;
+    transform: scale(1.06);
+    box-shadow: 0 4px 18px rgba(215,38,61,0.2);
+  }
+
+  /* ─── SOS BUTTON ─── */
+  .sos-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 26px 22px;
+  }
+
+  .sos-outer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Extra space so rings don't get clipped */
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Pulse rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--sos-ring);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.75);
+    animation: expandRing 3.2s ease-out infinite;
+    pointer-events: none;
+  }
+  .ring-1 { width: 256px; height: 256px; animation-delay: 0s; }
+  .ring-2 { width: 290px; height: 290px; animation-delay: 1.07s; }
+  .ring-3 { width: 300px; height: 300px; animation-delay: 2.13s; }
+
+  @keyframes expandRing {
+    0%   { transform: translate(-50%,-50%) scale(0.72); opacity: 0.9; }
+    100% { transform: translate(-50%,-50%) scale(1.05); opacity: 0; }
+  }
+
+  /* Progress ring SVG */
+  .progress-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-90deg);
+    width: 256px;
+    height: 256px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .progress-ring circle {
+    fill: none;
+    stroke: white;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 760;
+    stroke-dashoffset: 760;
+    transition: stroke-dashoffset 0.04s linear;
+    opacity: 0;
+  }
+
+  .progress-ring circle.active {
+    opacity: 0.9;
+  }
+
+  /* The button */
+  .sos-btn {
+    position: relative;
+    z-index: 3;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--sos-light) 0%, var(--sos) 52%, var(--sos-dark) 100%);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    /* 3D raised look */
+    box-shadow:
+      0 5px 0 var(--sos-dark),
+      0 9px 0 rgba(150,15,25,0.30),
+      0 16px 48px rgba(215,38,61,0.50),
+      0 32px 72px rgba(215,38,61,0.22);
+    transition:
+      transform 0.11s cubic-bezier(0.25,0.46,0.45,0.94),
+      box-shadow 0.11s ease;
+    touch-action: none;
+    overflow: hidden;
+  }
+
+  /* Gloss highlight */
+  .sos-btn::before {
+    content: '';
+    position: absolute;
+    top: 13%; left: 16%;
+    width: 52%; height: 34%;
+    background: radial-gradient(ellipse at 40% 30%, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0) 100%);
+    border-radius: 50%;
+    transform: rotate(-22deg);
+    pointer-events: none;
+  }
+
+  /* Bottom shadow rim for 3D depth */
+  .sos-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 14%; left: 14%;
+    width: 72%; height: 28%;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 100%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .sos-btn.pressing {
+    transform: translateY(5px) scale(0.965);
+    box-shadow:
+      0 1px 0 var(--sos-dark),
+      0 2px 0 rgba(150,15,25,0.20),
+      0 6px 22px rgba(215,38,61,0.38),
+      0 12px 36px rgba(215,38,61,0.16);
+    animation: none !important;
+  }
+
+  @keyframes jiggle {
+    0%,100% { transform: rotate(0deg) scale(1); }
+    18%     { transform: rotate(-4deg) scale(1.03); }
+    38%     { transform: rotate(4deg)  scale(1.03); }
+    58%     { transform: rotate(-2.5deg) scale(1.015); }
+    78%     { transform: rotate(2.5deg)  scale(1.015); }
+  }
+
+  .sos-btn.jiggling { animation: jiggle 0.42s ease-in-out; }
+
+  @keyframes sosFire {
+    0%   { transform: scale(1); }
+    28%  { transform: scale(1.09); }
+    58%  { transform: scale(0.94); }
+    100% { transform: scale(1); }
+  }
+
+  .sos-btn.activated { animation: sosFire 0.32s ease-out; }
+
+  /* Bell / alert SVG inside button */
+  .sos-icon {
+    width: 54px;
+    height: 54px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.28));
+  }
+
+  .sos-label {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  .sos-sublabel {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.78);
+    letter-spacing: 0.05em;
+    margin-top: 3px;
+  }
+
+  .sos-hold-hint {
+    margin-top: 14px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+
+  /* ─── QUICK ACTIONS ─── */
+  .actions-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 26px 22px;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.12s ease;
+    font-family: 'Lexend', sans-serif;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-btn::before {
+    content: '';
+    position: absolute;
+    top: 10%; left: 15%;
+    width: 45%; height: 28%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.25) 0%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .action-btn:active { transform: scale(0.92); }
+
+  .action-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .action-ico svg { width: 20px; height: 20px; }
+
+  .action-texts { flex: 1; min-width: 0; }
+
+  .action-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .action-sub {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.78);
+    margin-top: 2px;
+  }
+
+  .btn-llamar {
+    background: linear-gradient(135deg, #2FD48A, var(--green));
+    box-shadow: 0 4px 0 var(--green-dark), 0 8px 24px rgba(32,168,106,0.38);
+  }
+  .btn-llamar:active { box-shadow: 0 1px 0 var(--green-dark), 0 3px 12px rgba(32,168,106,0.25); }
+
+  .btn-respirar {
+    background: linear-gradient(135deg, #9D7DDC, var(--violet));
+    box-shadow: 0 4px 0 var(--violet-dark), 0 8px 24px rgba(114,81,191,0.38);
+  }
+  .btn-respirar:active { box-shadow: 0 1px 0 var(--violet-dark), 0 3px 12px rgba(114,81,191,0.25); }
+
+  .btn-mensaje {
+    background: linear-gradient(135deg, #F09040, var(--orange));
+    box-shadow: 0 4px 0 var(--orange-dark), 0 8px 24px rgba(217,107,26,0.38);
+  }
+  .btn-mensaje:active { box-shadow: 0 1px 0 var(--orange-dark), 0 3px 12px rgba(217,107,26,0.25); }
+
+  .btn-calmar {
+    background: linear-gradient(135deg, #36B0D4, var(--teal));
+    box-shadow: 0 4px 0 var(--teal-dark), 0 8px 24px rgba(27,138,173,0.38);
+  }
+  .btn-calmar:active { box-shadow: 0 1px 0 var(--teal-dark), 0 3px 12px rgba(27,138,173,0.25); }
+
+  /* ─── CONTACTS ─── */
+  .contacts-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 22px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07), 0 1px 0 rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.12s;
+    text-decoration: none;
+    color: inherit;
+    border: 1.5px solid var(--border);
+  }
+
+  .contact-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+  }
+
+  .contact-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .av-mama  { background: linear-gradient(135deg, #FFE2F4, #FFC8EA); }
+  .av-papa  { background: linear-gradient(135deg, #E2EDFF, #C8DCFF); }
+  .av-sos   { background: linear-gradient(135deg, #FFE2E2, #FFC8C8); }
+
+  .contact-info { flex: 1; min-width: 0; }
+
+  .contact-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .contact-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .contact-call-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-call-btn svg { width: 17px; height: 17px; }
+
+  .call-green { background: var(--green); box-shadow: 0 2px 10px rgba(32,168,106,0.38); }
+  .call-red   { background: var(--sos);   box-shadow: 0 2px 10px rgba(215,38,61,0.38); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 4px 26px 32px;
+  }
+
+  .safe-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: white;
+    border-radius: 50px;
+    padding: 9px 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-light);
+    border: 1.5px solid var(--border);
+  }
+
+  .safe-chip svg { width: 13px; height: 13px; }
+
+  /* ─── MODALS / SHEETS ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14,7,3,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .sheet {
+    background: white;
+    border-radius: 28px 28px 0 0;
+    padding: 28px 22px 36px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 92vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34,1.15,0.64,1);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-overlay.active .sheet { transform: translateY(0); }
+
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: #DDD4CA;
+    margin: 0 auto 22px;
+  }
+
+  .sheet-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .sheet-icon svg { width: 30px; height: 30px; }
+
+  .sheet-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet-desc {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 22px;
+    line-height: 1.65;
+  }
+
+  /* action rows inside sheets */
+  .sheet-actions { display: flex; flex-direction: column; gap: 9px; }
+
+  .sheet-action {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #FBF6F0;
+    border: 2px solid #EDE3D6;
+    border-radius: 18px;
+    padding: 13px 15px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Lexend', sans-serif;
+    transition: transform 0.12s, background 0.12s, border-color 0.12s;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+  }
+
+  .sheet-action:active { transform: scale(0.97); background: #F5EDE0; border-color: #D8C9B5; }
+
+  .sa-ava {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .sa-name { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+  .sa-num  { font-size: 0.7rem; font-weight: 600; color: var(--text-light); margin-top: 2px; }
+
+  .sheet-close {
+    width: 100%;
+    margin-top: 14px;
+    background: #F5EDE4;
+    border: none;
+    color: var(--text-mid);
+    font-family: 'Lexend', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: background 0.14s;
+  }
+
+  .sheet-close:active { background: #ECE0D2; }
+
+  /* Gradient sheets */
+  .sheet-gradient {
+    border-radius: 28px 28px 0 0;
+    padding: 28px 22px 40px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 92vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34,1.15,0.64,1);
+    -webkit-overflow-scrolling: touch;
+    color: white;
+  }
+
+  .modal-overlay.active .sheet-gradient { transform: translateY(0); }
+
+  .sheet-gradient .sheet-handle { background: rgba(255,255,255,0.3); }
+
+  .g-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet-close-ghost {
+    width: 100%;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-family: 'Lexend', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: background 0.14s;
+  }
+
+  .sheet-close-ghost:active { background: rgba(255,255,255,0.3); }
+
+  /* Breathing */
+  .breath-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    margin: 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255,255,255,0.32);
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .breath-circle svg { width: 64px; height: 64px; }
+
+  @keyframes breathe {
+    0%,100% { transform: scale(0.8);  background: rgba(255,255,255,0.12); }
+    50%      { transform: scale(1.18); background: rgba(255,255,255,0.28); }
+  }
+
+  .breath-instruction { font-size: 1.05rem; font-weight: 800; text-align: center; }
+  .breath-counter     { font-size: 3.4rem;  font-weight: 900; text-align: center; line-height: 1.1; letter-spacing: -0.04em; }
+  .breath-phase       { font-size: 0.82rem; font-weight: 700; opacity: 0.78; text-align: center; letter-spacing: 0.04em; }
+
+  /* Calm items */
+  .calm-list { display: flex; flex-direction: column; gap: 11px; }
+
+  .calm-item {
+    background: rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .calm-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .calm-text { font-size: 0.87rem; font-weight: 700; line-height: 1.55; }
+
+  /* Mensaje options */
+  .msg-options { display: flex; flex-direction: column; gap: 9px; }
+
+  .msg-option {
+    background: #FBF6F0;
+    border: 2px solid #EDE3D6;
+    border-radius: 16px;
+    padding: 13px 15px;
+    cursor: pointer;
+    font-family: 'Lexend', sans-serif;
+    text-align: left;
+    transition: all 0.14s;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .msg-option:active { background: #F5EDE0; border-color: #D8C9B5; transform: scale(0.98); }
+
+  .msg-ava {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .msg-text { font-size: 0.86rem; font-weight: 800; color: var(--text); }
+
+  /* Confirm sheet */
+  .confirm-ico {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3DD98F, var(--green));
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 28px rgba(32,168,106,0.42);
+  }
+
+  .confirm-ico svg { width: 38px; height: 38px; }
+
+  .confirm-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .confirm-desc {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 26px;
+  }
+
+  .confirm-btn {
+    width: 100%;
+    background: var(--green);
+    border: none;
+    color: white;
+    font-family: 'Lexend', sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 16px;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--green-dark), 0 8px 22px rgba(32,168,106,0.38);
+    transition: all 0.12s;
+  }
+
+  .confirm-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--green-dark), 0 3px 10px rgba(32,168,106,0.22);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="time-chip">
+    <span class="live-dot"></span>
+    <span id="currentTime">—</span>
+  </div>
+  <h1>¿Cómo te sientes<br>ahora mismo?</h1>
+  <p class="sub">Toca cómo te sientes o pide ayuda</p>
+</div>
+
+<!-- FEELINGS -->
+<div class="feelings-section">
+  <div class="sec-label">Yo me siento...</div>
+  <div class="feelings-row">
+    <button class="feeling-btn" onclick="selectFeeling(this)">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+        <circle cx="17" cy="20" r="2.5" fill="#92400E"/>
+        <circle cx="31" cy="20" r="2.5" fill="#92400E"/>
+        <path d="M16 30 Q24 38 32 30" stroke="#92400E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="flabel">Bien</span>
+    </button>
+    <button class="feeling-btn" onclick="selectFeeling(this)">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#BFDBFE" stroke="#3B82F6" stroke-width="2"/>
+        <path d="M15 18 Q17 14 19 18" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M29 18 Q31 14 33 18" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="17" cy="22" r="2.5" fill="#1D4ED8"/>
+        <circle cx="31" cy="22" r="2.5" fill="#1D4ED8"/>
+        <path d="M17 32 Q24 26 31 32" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="flabel">Asustado</span>
+    </button>
+    <button class="feeling-btn" onclick="selectFeeling(this)">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="17" cy="20" r="2.5" fill="#5B21B6"/>
+        <circle cx="31" cy="20" r="2.5" fill="#5B21B6"/>
+        <path d="M16 30 Q24 30 32 30" stroke="#5B21B6" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20 13 Q22 9 24 13" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="flabel">Confuso</span>
+    </button>
+    <button class="feeling-btn" onclick="selectFeeling(this)">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#FCA5A5" stroke="#EF4444" stroke-width="2"/>
+        <path d="M15 16 Q17 20 19 16" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M29 16 Q31 20 33 16" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="17" cy="22" r="2.5" fill="#991B1B"/>
+        <circle cx="31" cy="22" r="2.5" fill="#991B1B"/>
+        <path d="M17 32 Q24 26 31 32" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="flabel">Enojado</span>
+    </button>
+    <button class="feeling-btn" onclick="selectFeeling(this)">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="2"/>
+        <circle cx="17" cy="19" r="2.5" fill="#0C4A6E"/>
+        <circle cx="31" cy="19" r="2.5" fill="#0C4A6E"/>
+        <path d="M16 30 Q24 24 32 30" stroke="#0C4A6E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M16 30 Q16 36 17 38" stroke="#0C4A6E" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="flabel">Triste</span>
+    </button>
+  </div>
+</div>
+
+<!-- SOS BUTTON -->
+<div class="sos-section">
+  <div class="sos-outer">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+
+    <!-- Circular progress ring (shown while holding) -->
+    <svg class="progress-ring" viewBox="0 0 256 256">
+      <circle cx="128" cy="128" r="121" id="progressCircle"/>
+    </svg>
+
+    <button class="sos-btn" id="sosBtn"
+      ontouchstart="startHold(event)" ontouchend="endHold(event)" ontouchcancel="cancelHold()"
+      onmousedown="startHold(event)" onmouseup="endHold(event)" onmouseleave="cancelHold()">
+      <!-- Alert / help SVG icon -->
+      <svg class="sos-icon" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M27 5C27 5 11 17 11 31C11 41 18.5 49 27 49C35.5 49 43 41 43 31C43 17 27 5 27 5Z"
+              fill="white" fill-opacity="0.92"/>
+        <rect x="25" y="20" width="4" height="14" rx="2" fill="#D7263D"/>
+        <circle cx="27" cy="40" r="2.5" fill="#D7263D"/>
+        <!-- side sparks -->
+        <path d="M7 9 L14 16M47 9 L40 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      </svg>
+      <span class="sos-label">¡AYUDA!</span>
+      <span class="sos-sublabel">Mantén pulsado</span>
+    </button>
+  </div>
+  <p class="sos-hold-hint">Pulsa y mantén 1.5 s para activar</p>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="actions-section">
+  <div class="sec-label" style="margin-bottom:12px;">También puedo...</div>
+  <div class="actions-grid">
+
+    <button class="action-btn btn-llamar" onclick="openModal('contactos-modal')">
+      <div class="action-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.92 10.8a2 2 0 011.72-2.17h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L9.91 16.17a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 15.22z"/>
+        </svg>
+      </div>
+      <div class="action-texts">
+        <div class="action-title">Llamar</div>
+        <div class="action-sub">Mamá, Papá...</div>
+      </div>
+    </button>
+
+    <button class="action-btn btn-respirar" onclick="openModal('respirar-modal')">
+      <div class="action-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          <path d="M8 14c0 2.21 1.79 4 4 4s4-1.79 4-4"/>
+          <path d="M12 8v4"/>
+        </svg>
+      </div>
+      <div class="action-texts">
+        <div class="action-title">Respirar</div>
+        <div class="action-sub">Para calmarme</div>
+      </div>
+    </button>
+
+    <button class="action-btn btn-mensaje" onclick="openModal('mensaje-modal')">
+      <div class="action-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+      </div>
+      <div class="action-texts">
+        <div class="action-title">Mensaje</div>
+        <div class="action-sub">Sin hablar</div>
+      </div>
+    </button>
+
+    <button class="action-btn btn-calmar" onclick="openModal('calmar-modal')">
+      <div class="action-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="action-texts">
+        <div class="action-title">Calmarme</div>
+        <div class="action-sub">5 técnicas rápidas</div>
+      </div>
+    </button>
+
+  </div>
+</div>
+
+<!-- CONTACTS -->
+<div class="sec-label" style="position:relative;z-index:10;width:100%;max-width:440px;padding:0 26px 12px;">
+  Mis personas de confianza
+</div>
+<div class="contacts-section">
+
+  <a href="tel:+34696964249" class="contact-card">
+    <div class="contact-avatar av-mama">👩</div>
+    <div class="contact-info">
+      <div class="contact-name">Mamá</div>
+      <div class="contact-role">Mi persona favorita</div>
+    </div>
+    <div class="contact-call-btn call-green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.92 10.8a2 2 0 011.72-2.17h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-.91.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 15.22z"/>
+      </svg>
+    </div>
+  </a>
+
+  <a href="tel:+34607465746" class="contact-card">
+    <div class="contact-avatar av-papa">👨</div>
+    <div class="contact-info">
+      <div class="contact-name">Papá</div>
+      <div class="contact-role">Siempre me cuida</div>
+    </div>
+    <div class="contact-call-btn call-green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.92 10.8a2 2 0 011.72-2.17h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-.91.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 15.22z"/>
+      </svg>
+    </div>
+  </a>
+
+  <a href="tel:112" class="contact-card">
+    <div class="contact-avatar av-sos">🚑</div>
+    <div class="contact-info">
+      <div class="contact-name">Emergencias</div>
+      <div class="contact-role">Ambulancia · 112</div>
+    </div>
+    <div class="contact-call-btn call-red">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.92 10.8a2 2 0 011.72-2.17h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-.91.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 15.22z"/>
+      </svg>
+    </div>
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="safe-chip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    Siempre estás a salvo · Hay personas que te quieren
+  </div>
+</div>
+
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+
+<!-- SOS MODAL -->
+<div class="modal-overlay" id="sos-modal" onclick="closeOnOverlay(event,'sos-modal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-icon" style="background:linear-gradient(135deg,#F7616E,var(--sos));box-shadow:0 6px 22px rgba(215,38,61,0.38);">
+      <svg viewBox="0 0 54 54" fill="none">
+        <path d="M27 5C27 5 11 17 11 31C11 41 18.5 49 27 49C35.5 49 43 41 43 31C43 17 27 5 27 5Z" fill="white" fill-opacity="0.92"/>
+        <rect x="25" y="20" width="4" height="14" rx="2" fill="#D7263D"/>
+        <circle cx="27" cy="40" r="2.5" fill="#D7263D"/>
+      </svg>
+    </div>
+    <div class="sheet-title">Pedir ayuda ahora</div>
+    <div class="sheet-desc">Elige cómo quieres pedir ayuda.<br>Alguien vendrá contigo pronto.</div>
+    <div class="sheet-actions">
+      <a href="tel:+34696964249" class="sheet-action">
+        <div class="sa-ava" style="background:#FFE2F4;">👩</div>
+        <div><div class="sa-name">Llamar a Mamá</div><div class="sa-num">+34 696 964 249</div></div>
+      </a>
+      <a href="tel:+34607465746" class="sheet-action">
+        <div class="sa-ava" style="background:#E2EDFF;">👨</div>
+        <div><div class="sa-name">Llamar a Papá</div><div class="sa-num">+34 607 465 746</div></div>
+      </a>
+      <a href="tel:112" class="sheet-action">
+        <div class="sa-ava" style="background:#FFE2E2;">🚑</div>
+        <div><div class="sa-name">Llamar al 112</div><div class="sa-num">Emergencias médicas</div></div>
+      </a>
+      <button class="sheet-action" onclick="sendSMS()">
+        <div class="sa-ava" style="background:#FFF3E0;">💬</div>
+        <div><div class="sa-name">Mensaje automático</div><div class="sa-num">Avisar a Mamá sin hablar</div></div>
+      </button>
+    </div>
+    <button class="sheet-close" onclick="closeModal('sos-modal')">Ya estoy bien · Cerrar</button>
+  </div>
+</div>
+
+<!-- CONTACTOS MODAL -->
+<div class="modal-overlay" id="contactos-modal" onclick="closeOnOverlay(event,'contactos-modal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">¿A quién llamo?</div>
+    <div class="sheet-desc">Toca el nombre para llamar ahora mismo</div>
+    <div class="sheet-actions">
+      <a href="tel:+34696964249" class="sheet-action">
+        <div class="sa-ava" style="background:#FFE2F4;">👩</div>
+        <div><div class="sa-name">Mamá</div><div class="sa-num">+34 696 964 249</div></div>
+      </a>
+      <a href="tel:+34607465746" class="sheet-action">
+        <div class="sa-ava" style="background:#E2EDFF;">👨</div>
+        <div><div class="sa-name">Papá</div><div class="sa-num">+34 607 465 746</div></div>
+      </a>
+      <a href="tel:112" class="sheet-action">
+        <div class="sa-ava" style="background:#FFE2E2;">🚑</div>
+        <div><div class="sa-name">Emergencias 112</div><div class="sa-num">Ambulancia y ayuda urgente</div></div>
+      </a>
+    </div>
+    <button class="sheet-close" onclick="closeModal('contactos-modal')">Cerrar</button>
+  </div>
+</div>
+
+<!-- BREATHE MODAL -->
+<div class="modal-overlay" id="respirar-modal" onclick="closeOnOverlay(event,'respirar-modal')">
+  <div class="sheet-gradient" style="background:linear-gradient(160deg,#6041B5,#2A68B0);">
+    <div class="sheet-handle"></div>
+    <div class="g-title">Respiremos juntos</div>
+    <div class="breath-circle" id="breathCircle">
+      <!-- lungs SVG -->
+      <svg viewBox="0 0 60 60" fill="none">
+        <ellipse cx="20" cy="32" rx="10" ry="16" fill="white" fill-opacity="0.85"/>
+        <ellipse cx="40" cy="32" rx="10" ry="16" fill="white" fill-opacity="0.85"/>
+        <path d="M28 16 Q28 10 30 8 Q32 10 32 16" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+        <line x1="30" y1="8" x2="30" y2="22" stroke="white" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="breath-instruction" id="breathInstruction">Prepárate...</div>
+    <div class="breath-counter" id="breathCounter">3</div>
+    <div class="breath-phase" id="breathPhase">Empieza en un momento</div>
+    <button class="sheet-close-ghost" onclick="stopBreathing(); closeModal('respirar-modal')">Terminar</button>
+  </div>
+</div>
+
+<!-- CALM MODAL -->
+<div class="modal-overlay" id="calmar-modal" onclick="closeOnOverlay(event,'calmar-modal')">
+  <div class="sheet-gradient" style="background:linear-gradient(160deg,#1970A0,#0D5A85);">
+    <div class="sheet-handle"></div>
+    <div class="g-title">Cosas que me calman</div>
+    <div class="calm-list">
+      <div class="calm-item">
+        <div class="calm-num">5</div>
+        <div class="calm-text"><strong>Mira 5 cosas</strong> que puedes ver a tu alrededor ahora mismo</div>
+      </div>
+      <div class="calm-item">
+        <div class="calm-num">4</div>
+        <div class="calm-text"><strong>Toca 4 cosas</strong> con tu mano: la pared, tu ropa, el piso...</div>
+      </div>
+      <div class="calm-item">
+        <div class="calm-num">3</div>
+        <div class="calm-text"><strong>Escucha 3 sonidos</strong> diferentes que haya en el cuarto</div>
+      </div>
+      <div class="calm-item">
+        <div class="calm-num">2</div>
+        <div class="calm-text"><strong>Huele 2 cosas</strong> que tengas cerca o un olor que te guste</div>
+      </div>
+      <div class="calm-item">
+        <div class="calm-num">1</div>
+        <div class="calm-text"><strong>Prueba 1 cosa</strong> o recuerda tu sabor favorito</div>
+      </div>
+    </div>
+    <button class="sheet-close-ghost" onclick="closeModal('calmar-modal')">Ya me siento mejor</button>
+  </div>
+</div>
+
+<!-- MENSAJE MODAL -->
+<div class="modal-overlay" id="mensaje-modal" onclick="closeOnOverlay(event,'mensaje-modal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Enviar un mensaje</div>
+    <div class="sheet-desc">Elige qué quieres avisar.<br>Se lo mando a Mamá automáticamente.</div>
+    <div class="msg-options">
+      <button class="msg-option" onclick="sendMessage('🆘 Necesito ayuda urgente ahora mismo. Por favor ven.')">
+        <div class="msg-ava" style="background:#FFE2E2;">🆘</div>
+        <span class="msg-text">Necesito ayuda urgente</span>
+      </button>
+      <button class="msg-option" onclick="sendMessage('😟 Me siento asustado y confundido. ¿Puedes venir?')">
+        <div class="msg-ava" style="background:#E8E2FF;">😟</div>
+        <span class="msg-text">Estoy asustado y confundido</span>
+      </button>
+      <button class="msg-option" onclick="sendMessage('😢 No me siento bien. Necesito que estés conmigo.')">
+        <div class="msg-ava" style="background:#E2F0FF;">😢</div>
+        <span class="msg-text">No me siento bien</span>
+      </button>
+      <button class="msg-option" onclick="sendMessage('Estoy bien, solo quería avisarte.')">
+        <div class="msg-ava" style="background:#FFF8E2;">🌟</div>
+        <span class="msg-text">Solo quiero avisar que estoy bien</span>
+      </button>
+    </div>
+    <button class="sheet-close" onclick="closeModal('mensaje-modal')">Cancelar</button>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="sheet" style="text-align:center;padding-top:36px;">
+    <div class="confirm-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div class="confirm-title">¡Mensaje enviado!</div>
+    <div class="confirm-desc">
+      Le avisé a Mamá.<br>
+      Ella vendrá pronto.<br><br>
+      <strong>Mientras tanto, respira despacito.</strong>
+    </div>
+    <button class="confirm-btn" onclick="closeModal('confirm-modal')">Entendido</button>
+  </div>
+</div>
+
+
+<script>
+  // ─── CLOCK ───
+  function updateTime() {
+    const n = new Date();
+    const h = String(n.getHours()).padStart(2,'0');
+    const m = String(n.getMinutes()).padStart(2,'0');
+    document.getElementById('currentTime').textContent = `${h}:${m}`;
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+
+  // ─── MODALS ───
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    if (id === 'respirar-modal') startBreathing();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    if (id === 'respirar-modal') stopBreathing();
+  }
+
+  function closeOnOverlay(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+
+  // ─── FEELINGS ───
+  function selectFeeling(btn) {
+    document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (navigator.vibrate) navigator.vibrate(25);
+  }
+
+  // ─── HOLD-TO-ACTIVATE SOS ───
+  const HOLD_MS        = 1500;
+  const CIRCUMFERENCE  = 760; // ~2π × 121
+  const progressCircle = document.getElementById('progressCircle');
+  const sosBtn         = document.getElementById('sosBtn');
+
+  let holdTimer    = null;
+  let holdRaf      = null;
+  let holdStart    = null;
+  let isTouchEvent = false;
+
+  function startHold(e) {
+    if (e.type === 'mousedown' && isTouchEvent) return;
+    if (e.type === 'touchstart') isTouchEvent = true;
+
+    e.preventDefault();
+    if (holdStart !== null) return; // already holding
+
+    sosBtn.classList.add('pressing');
+    holdStart = performance.now();
+
+    progressCircle.classList.add('active');
+
+    if (navigator.vibrate) navigator.vibrate(18);
+
+    function tick() {
+      const elapsed  = performance.now() - holdStart;
+      const progress = Math.min(elapsed / HOLD_MS, 1);
+      progressCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+
+      if (progress >= 1) {
+        activateSOS();
+      } else {
+        holdRaf = requestAnimationFrame(tick);
+      }
+    }
+    holdRaf = requestAnimationFrame(tick);
+  }
+
+  function endHold(e) {
+    if (e.type === 'mouseup' && isTouchEvent) return;
+    e.preventDefault();
+
+    const elapsed = holdStart ? performance.now() - holdStart : 0;
+
+    if (elapsed > 0 && elapsed < HOLD_MS - 80) {
+      // Short tap → jiggle
+      cancelHold();
+      sosBtn.classList.add('jiggling');
+      if (navigator.vibrate) navigator.vibrate([25, 15, 25]);
+      setTimeout(() => sosBtn.classList.remove('jiggling'), 500);
+    } else {
+      cancelHold();
+    }
+  }
+
+  function cancelHold() {
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+    holdStart = null;
+    sosBtn.classList.remove('pressing');
+    progressCircle.classList.remove('active');
+    progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+  }
+
+  function activateSOS() {
+    cancelHold();
+    sosBtn.classList.add('activated');
+    if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 200]);
+    setTimeout(() => {
+      sosBtn.classList.remove('activated');
+      openModal('sos-modal');
+    }, 320);
+  }
+
+  // ─── BREATHING ───
+  let breathCountdown = null;
+  let breathPhaseIdx  = 0;
+
+  const PHASES = [
+    { label: 'Inhala...', secs: 4, hint: 'Respira por la nariz' },
+    { label: 'Mantén...', secs: 4, hint: 'Aguanta suavemente' },
+    { label: 'Exhala...', secs: 6, hint: 'Suelta el aire por la boca' },
+  ];
+
+  function startBreathing() {
+    breathPhaseIdx = 0;
+    runBreathPhase();
+  }
+
+  function runBreathPhase() {
+    const p = PHASES[breathPhaseIdx];
+    document.getElementById('breathInstruction').textContent = p.label;
+    document.getElementById('breathPhase').textContent       = p.hint;
+
+    let count = p.secs;
+    document.getElementById('breathCounter').textContent = count;
+
+    breathCountdown = setInterval(() => {
+      count--;
+      document.getElementById('breathCounter').textContent = count;
+      if (count <= 0) {
+        clearInterval(breathCountdown);
+        breathPhaseIdx = (breathPhaseIdx + 1) % 3;
+        setTimeout(runBreathPhase, 280);
+      }
+    }, 1000);
+  }
+
+  function stopBreathing() {
+    clearInterval(breathCountdown);
+    breathPhaseIdx = 0;
+  }
+
+  // ─── MESSAGES ───
+  function sendMessage(msg) {
+    const url = `sms:+34696964249?body=${encodeURIComponent(msg)}`;
+    window.location.href = url;
+    closeModal('mensaje-modal');
+    setTimeout(() => openModal('confirm-modal'), 800);
+  }
+
+  function sendSMS() {
+    sendMessage('🆘 ¡Necesito ayuda ahora! Por favor ven a donde estoy. Estoy asustado.');
+    closeModal('sos-modal');
+  }
+
+  // ─── SERVICE WORKER (PWA install on Android) ───
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+</body>
+</html>
